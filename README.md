@@ -1,35 +1,27 @@
-# Israeli Fast Food Index
+# SkyLens
 
-A local website that estimates unusual city events in central Tel Aviv from fast-food business activity proxies.
+A clean, modern weather forecast app built with vanilla JavaScript. Search any city to get current conditions, a 5-day forecast, 12-hour hourly breakdown, and Wikipedia info about the location.
 
-## Run
+## Features
 
-1. Open `/Users/drorwolfshtat/Documents/weather-forecast/app.js`
-2. Set your Google key (optional but recommended):
+- **Current Weather** — Temperature, feels like, humidity, wind, pressure, visibility, and cloud cover
+- **5-Day Forecast** — Daily high/low temps, conditions, humidity, wind, and rain probability
+- **12-Hour Hourly Forecast** — Hour-by-hour temperature and conditions
+- **Favorite Cities** — Save up to 5 cities with one-click refresh (persisted via IndexedDB)
+- **Wikipedia Integration** — Automatically fetches city info from Wikipedia
+- **Quick City Chips** — One-click access to popular cities (Tel Aviv, London, New York, Tokyo, Paris, Berlin)
 
-```js
-const GOOGLE_MAPS_API_KEY = 'PASTE_YOUR_KEY_HERE';
-```
+## Tech Stack
 
-3. Start a local server:
+- Vanilla HTML / CSS / JavaScript (no frameworks)
+- [OpenWeatherMap API](https://openweathermap.org/) for weather data
+- [Wikipedia API](https://www.mediawiki.org/wiki/API:Main_page) for city info
+- IndexedDB for local favorites storage
+- GitHub Pages for deployment
 
-```bash
-cd /Users/drorwolfshtat/Documents/weather-forecast
-python3 -m http.server 8080
-```
+## Run Locally
 
-4. Open `http://localhost:8080`
-
-## Current behavior
-
-- Polling starts immediately when the page opens.
-- A snapshot is collected on every visit.
-- Polling continues automatically every 15 minutes.
-- Baseline and anomaly calculations use only last 7 days of local history.
-- Top anomalies and comparison tables are updated after each polling cycle.
-- If Google Places is unavailable, the app falls back to demo business data.
-
-## Notes
-
-- Google Places API does not provide official live "popular times" via API.
-- This app uses proxy signals (open status, ratings volume, review velocity estimate, and historical deviation).
+1. Clone the repo:
+   ```bash
+   git clone https://github.com/dwolfpack/SkyLens.git
+   cd SkyLens
