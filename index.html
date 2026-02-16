@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Israeli Fast Food Index</title>
+  <title>SkyLens - Weather Forecast</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
@@ -11,139 +11,127 @@
 </head>
 <body>
   <main class="page">
-    <section class="hero glass">
-      <div>
-        <p class="eyebrow">Central Tel Aviv Demand Monitor</p>
-        <h1>Israeli Fast Food Index</h1>
-        <p class="subtitle">Detects unusual city activity by measuring fast-food business pressure vs last-week behavior.</p>
+    <!-- Header -->
+    <header class="header glass">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 36 36" width="36" height="36" fill="none">
+          <circle cx="18" cy="18" r="16" fill="url(#lg)"/>
+          <circle cx="18" cy="14" r="4" fill="#FFD93D"/>
+          <line x1="18" y1="6" x2="18" y2="3" stroke="#FFD93D" stroke-width="2" stroke-linecap="round"/>
+          <line x1="25" y1="8" x2="27" y2="6" stroke="#FFD93D" stroke-width="2" stroke-linecap="round"/>
+          <line x1="11" y1="8" x2="9" y2="6" stroke="#FFD93D" stroke-width="2" stroke-linecap="round"/>
+          <line x1="28" y1="14" x2="31" y2="14" stroke="#FFD93D" stroke-width="2" stroke-linecap="round"/>
+          <line x1="5" y1="14" x2="8" y2="14" stroke="#FFD93D" stroke-width="2" stroke-linecap="round"/>
+          <path d="M10 22c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="36" y2="36"><stop stop-color="#4A90D9"/><stop offset="1" stop-color="#667eea"/></linearGradient></defs>
+        </svg>
+        <div>
+          <h1>SkyLens</h1>
+          <p class="tagline">5-Day Weather Forecast</p>
+        </div>
       </div>
-      <div class="project-note">
-        <h2>Project Idea</h2>
-        <p>When counters surge together in unusual patterns, it can indicate external events. The index aggregates business anomalies into one operational score.</p>
+    </header>
+
+    <!-- Search -->
+    <section class="search-card glass">
+      <div class="search-row">
+        <div class="input-wrap">
+          <svg class="input-icon" viewBox="0 0 20 20" width="18" height="18"><path d="M10 2a6 6 0 014.47 10.02l3.76 3.76a.75.75 0 01-1.06 1.06l-3.76-3.76A6 6 0 1110 2zm0 1.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9z" fill="#8899ad"/></svg>
+          <input type="text" id="cityInput" placeholder="Search city... (e.g. Tel Aviv, IL or London, GB)" autocomplete="off">
+        </div>
+        <button id="searchBtn" class="btn-primary">
+          <span>Get Forecast</span>
+          <svg viewBox="0 0 20 20" width="16" height="16"><path d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <div class="quick-cities">
+        <span class="chip" data-city="Tel Aviv, IL">Tel Aviv</span>
+        <span class="chip" data-city="London, GB">London</span>
+        <span class="chip" data-city="New York, US">New York</span>
+        <span class="chip" data-city="Tokyo, JP">Tokyo</span>
+        <span class="chip" data-city="Paris, FR">Paris</span>
+        <span class="chip" data-city="Berlin, DE">Berlin</span>
       </div>
     </section>
 
-    <section class="warroom glass">
-      <article class="metric-card">
-        <p class="metric-label">Event Likelihood</p>
-        <p id="scoreValue" class="score-value">--</p>
-        <p id="scoreStatus" class="status">Collecting first snapshot...</p>
-        <p id="whyNow" class="why-now">Why now: waiting for first signal.</p>
-      </article>
-
-      <article class="metric-card">
-        <p class="metric-label">Confidence</p>
-        <p id="confidenceValue" class="metric">--</p>
-        <div class="meter" aria-label="Confidence meter"><span id="confidenceBar"></span></div>
-        <p id="confidenceReason" class="hint">Awaiting sample quality check.</p>
-      </article>
-
-      <article class="metric-card">
-        <p class="metric-label">Event Archetype</p>
-        <p id="archetypeValue" class="metric">--</p>
-        <p id="archetypeHint" class="hint">Pattern not established yet.</p>
-      </article>
-
-      <article class="metric-card">
-        <p class="metric-label">Source Health</p>
-        <p id="sourceMode" class="metric">--</p>
-        <p id="sourceHealth" class="hint">Awaiting source status.</p>
-      </article>
+    <!-- Favorites -->
+    <section class="glass favorites-section">
+      <div class="fav-header">
+        <h2>Favorite Cities <span class="fav-count" id="favCount">(0/5)</span></h2>
+        <button class="btn btn-sm" id="refreshAllBtn" title="Refresh all favorites">Refresh All</button>
+      </div>
+      <p class="hint" id="favEmpty">Search a city and click the star to save it here (max 5).</p>
+      <div id="favGrid" class="fav-grid"></div>
     </section>
 
-    <section id="error" class="error hidden"></section>
+    <!-- Error -->
+    <div id="error" class="error-bar hidden"></div>
 
-    <section class="glass zone-section">
-      <h2>Zone Pressure Cards</h2>
-      <div id="zoneCards" class="zone-grid"></div>
-    </section>
+    <!-- Loading -->
+    <div id="loading" class="loading-section hidden">
+      <div class="spinner"></div>
+      <p>Fetching forecast data...</p>
+    </div>
 
-    <section class="layout-grid">
-      <article class="glass">
-        <h2>Top Hot Counters</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Business</th>
-                <th>Load</th>
-                <th>Z</th>
-                <th>Signal</th>
-              </tr>
-            </thead>
-            <tbody id="anomalyTable"></tbody>
-          </table>
+    <!-- Current weather hero -->
+    <section id="currentWeather" class="current-hero glass hidden">
+      <div class="current-left">
+        <div class="current-location">
+          <div class="current-title-row">
+            <h2 id="locationName">--</h2>
+            <button class="star-btn" id="favStarBtn" title="Add to favorites">&#9734;</button>
+          </div>
+          <p id="locationCoords" class="coords"></p>
         </div>
-      </article>
-
-      <article class="glass">
-        <h2>Comparison To Previous Times</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Business</th>
-                <th>Now</th>
-                <th>Vs Prev</th>
-                <th>Vs Week Baseline</th>
-              </tr>
-            </thead>
-            <tbody id="comparisonTable"></tbody>
-          </table>
+        <div class="current-temp-row">
+          <img id="currentIcon" class="current-icon" src="" alt="">
+          <div>
+            <p id="currentTemp" class="big-temp">--</p>
+            <p id="currentDesc" class="current-desc">--</p>
+          </div>
         </div>
-      </article>
+      </div>
+      <div class="current-right">
+        <div class="detail-item"><span class="detail-label">Feels Like</span><span id="feelsLike" class="detail-value">--</span></div>
+        <div class="detail-item"><span class="detail-label">Humidity</span><span id="curHumidity" class="detail-value">--</span></div>
+        <div class="detail-item"><span class="detail-label">Wind</span><span id="curWind" class="detail-value">--</span></div>
+        <div class="detail-item"><span class="detail-label">Pressure</span><span id="curPressure" class="detail-value">--</span></div>
+        <div class="detail-item"><span class="detail-label">Visibility</span><span id="curVisibility" class="detail-value">--</span></div>
+        <div class="detail-item"><span class="detail-label">Clouds</span><span id="curClouds" class="detail-value">--</span></div>
+      </div>
     </section>
 
-    <section class="glass signature">
-      <h2>Signature Curve: Now vs Typical Week</h2>
-      <svg id="signatureChart" viewBox="0 0 900 240" preserveAspectRatio="none" role="img" aria-label="Now vs typical week chart"></svg>
+    <!-- Wikipedia panel -->
+    <section id="wikiPanel" class="glass wiki-panel hidden">
+      <div class="wiki-header">
+        <h2>
+          <svg class="wiki-w" viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M3 4.5h3l3 10.5L12 5l3 10 3-10.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          About <span id="wikiTitle">--</span>
+        </h2>
+      </div>
+      <div id="wikiBody" class="wiki-body">
+        <p class="hint">Loading Wikipedia info...</p>
+      </div>
     </section>
 
-    <section class="layout-grid">
-      <article class="glass">
-        <h2>Index Timeline (Last 48 Snapshots)</h2>
-        <svg id="timeline" viewBox="0 0 900 220" preserveAspectRatio="none" role="img" aria-label="Index timeline"></svg>
-      </article>
-
-      <article class="glass">
-        <h2>Backtesting Replay</h2>
-        <div class="backtest-controls">
-          <label for="backtestHours">Lookback (hours)</label>
-          <input id="backtestHours" type="number" min="6" max="336" step="6" value="72">
-          <button id="runBacktestBtn" class="btn">Run Replay</button>
-          <button id="shareBtn" class="btn btn-primary">Export Snapshot Card</button>
-        </div>
-        <p id="backtestSummary" class="hint">No replay yet.</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Time</th>
-                <th>Score</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody id="backtestTable"></tbody>
-          </table>
-        </div>
-      </article>
+    <!-- 5-day forecast -->
+    <section id="forecastSection" class="hidden">
+      <h2 class="section-title">5-Day Forecast</h2>
+      <div id="forecastGrid" class="forecast-grid"></div>
     </section>
 
-    <section class="glass links">
-      <h2>Related Intelligence Sites</h2>
-      <ul>
-        <li><a href="https://besttime.app/" target="_blank" rel="noopener noreferrer">BestTime.app - Foot Traffic Data API</a></li>
-        <li><a href="https://www.tomtom.com/traffic-index/" target="_blank" rel="noopener noreferrer">TomTom Traffic Index</a></li>
-        <li><a href="https://trends.google.com/explore" target="_blank" rel="noopener noreferrer">Google Trends Explore</a></li>
-        <li><a href="https://www.waze.com/live-map" target="_blank" rel="noopener noreferrer">Waze Live Map</a></li>
-      </ul>
+    <!-- Hourly -->
+    <section id="hourlySection" class="hidden">
+      <h2 class="section-title">Next 12 Hours</h2>
+      <div id="hourlyScroll" class="hourly-scroll"></div>
     </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Powered by <a href="https://openweathermap.org/" target="_blank" rel="noopener">OpenWeatherMap</a> &middot; Wikipedia &middot; Built with vanilla JS</p>
+    </footer>
   </main>
 
-  <script>
-    // Set this at deploy time. Keep empty in git.
-    window.GOOGLE_MAPS_API_KEY = '__MAPS_KEY__';
-  </script>
   <script src="app.js"></script>
 </body>
 </html>
